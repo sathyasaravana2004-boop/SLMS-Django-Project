@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Leave Requests | SLMS</title>
+
+    <link rel="stylesheet" href="{% static 'css/view_leaves.css' %}">
+</head>
+<body>
+
+<div class="overlay"></div>
+
+<div class="container">
+
+    <div class="glass-card">
+
+        <h1>Staff Leave Requests</h1>
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Staff Name</th>
+                    <th>Leave Type</th>
+                    <th>Start Date</th>
+                    <th>End Date</th>
+                    <th>Reason</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% for i in leaves %}
+
+            <tr>
+
+                <td>{{i.user.username}}</td>
+                <td>{{i.leave_type}}</td>
+                <td>{{i.start_date}}</td>
+                <td>{{i.end_date}}</td>
+                <td>{{i.reason}}</td>
+
+                <td>
+
+                    {% if i.status == "Approved" %}
+
+                        <span class="approved">{{i.status}}</span>
+
+                    {% elif i.status == "Rejected" %}
+
+                        <span class="rejected">{{i.status}}</span>
+
+                    {% else %}
+
+                        <span class="pending">{{i.status}}</span>
+
+                    {% endif %}
+
+                </td>
+
+                <td>
+
+                    {% if i.status == 'Pending' %}
+
+                    <a href="{% url 'approve_leave' i.id %}" class="approve-btn">
+                        Approve
+                    </a>
+
+                    <a href="{% url 'reject_leave' i.id %}" class="reject-btn">
+                        Reject
+                    </a>
+
+                    {% else %}
+
+                    <span class="completed">Completed</span>
+
+                    {% endif %}
+
+                </td>
+
+            </tr>
+
+            {% empty %}
+
+            <tr>
+
+                <td colspan="7" class="empty">
+                    No leave requests found.
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        <a href="{% url 'admin_dashboard' %}" class="back-btn">
+
+            ← Back to Admin Dashboard
+
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,19 @@
+.container{
+
+    width:90%;
+    max-width:1200px;
+
+    margin:auto;
+}
+
+.center{
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.full-screen{
+
+    min-height:100vh;
+}

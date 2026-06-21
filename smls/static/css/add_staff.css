@@ -1,0 +1,93 @@
+body.add-staff-page{
+
+    background:
+    linear-gradient(rgba(8,28,70,.78),
+    rgba(12,88,180,.58)),
+    url("../images/add-staff-bg.jpg");
+
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+
+}
+
+
+
+.overlay{
+
+    position:fixed;
+    inset:0;
+
+    background:
+    radial-gradient(circle at top left,
+    rgba(255,255,255,.08),
+    transparent 45%);
+
+    z-index:-1;
+
+}
+
+
+.form-card{
+
+    width:470px;
+
+    animation:slideUp .8s ease;
+
+}
+
+
+.form-card input{
+
+    margin-bottom:18px;
+
+}
+
+
+.form-card .btn{
+
+    margin-top:10px;
+
+}
+
+
+.back-link{
+
+    text-align:center;
+
+    margin-top:28px;
+
+}
+
+.back-link a{
+
+    font-weight:600;
+
+}
+
+.back-link a i{
+
+    margin-right:8px;
+
+}
+
+
+@keyframes slideUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(60px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}

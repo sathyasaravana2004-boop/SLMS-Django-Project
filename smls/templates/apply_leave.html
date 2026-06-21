@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply Leave | SLMS</title>
+
+    <link rel="stylesheet" href="{% static 'css/apply_leave.css' %}">
+</head>
+<body>
+
+<div class="overlay"></div>
+
+<div class="container">
+
+    <div class="glass-card">
+
+        <h1>Apply Leave</h1>
+
+        <p class="subtitle">
+            Submit your leave request
+        </p>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <div class="input-group">
+
+                <label>Leave Type</label>
+
+                <select name="leave_type" required>
+                    <option value="">Select Leave Type</option>
+                    <option>Casual Leave</option>
+                    <option>Sick Leave</option>
+                    <option>Emergency Leave</option>
+                </select>
+
+            </div>
+
+            <div class="input-group">
+
+                <label>Start Date</label>
+
+                <input type="date" name="start" required>
+
+            </div>
+
+            <div class="input-group">
+
+                <label>End Date</label>
+
+                <input type="date" name="end" required>
+
+            </div>
+
+            <div class="input-group">
+
+                <label>Reason</label>
+
+                <textarea
+                    name="reason"
+                    rows="5"
+                    placeholder="Enter your reason..."
+                    required></textarea>
+
+            </div>
+
+            <button class="submit-btn" type="submit">
+                Submit Leave
+            </button>
+
+            <a href="{% url 'staff_dashboard' %}" class="back-btn">
+                ← Back to Dashboard
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

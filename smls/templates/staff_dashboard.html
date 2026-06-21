@@ -1,0 +1,133 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Staff Dashboard | SMLS</title>
+
+    <link rel="stylesheet" href="{% static 'css/theme.css' %}">
+    <link rel="stylesheet" href="{% static 'css/layout.css' %}">
+    <link rel="stylesheet" href="{% static 'css/components.css' %}">
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+    <link rel="stylesheet" href="{% static 'css/responsive.css' %}">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body class="dashboard-page">
+
+<div class="overlay"></div>
+
+<!-- Navbar -->
+
+<nav class="navbar">
+
+    <div class="logo">
+
+        <i class="fa-solid fa-building-user"></i>
+
+        <span>SMLS - Staff</span>
+
+    </div>
+
+    <a href="{% url 'logout' %}" class="logout-btn">
+
+        <i class="fa-solid fa-right-from-bracket"></i>
+
+        Logout
+
+    </a>
+
+</nav>
+
+<div class="container">
+
+    <!-- Welcome -->
+
+    <div class="glass-card welcome-card">
+
+        <h2>
+
+            Welcome,
+
+            <span>{{request.user.username}}</span>
+
+        </h2>
+
+        <p>
+
+            Manage your leave requests quickly and efficiently.
+
+        </p>
+
+    </div>
+
+    <!-- Dashboard Cards -->
+
+    <div class="dashboard-grid">
+
+        <!-- Apply Leave -->
+
+        <div class="glass-card dashboard-card">
+
+            <div class="card-icon">
+
+                <i class="fa-solid fa-calendar-plus"></i>
+
+            </div>
+
+            <h3>Apply Leave</h3>
+
+            <p>
+
+                Submit a new leave request for approval.
+
+            </p>
+
+            <a href="{% url 'apply_leave' %}" class="btn">
+
+                Apply Now
+
+            </a>
+
+        </div>
+
+        <!-- Leave Status -->
+
+        <div class="glass-card dashboard-card">
+
+            <div class="card-icon">
+
+                <i class="fa-solid fa-clipboard-check"></i>
+
+            </div>
+
+            <h3>My Leave Status</h3>
+
+            <p>
+
+                Track all your submitted leave requests.
+
+            </p>
+
+            <a href="{% url 'my_leaves' %}" class="btn">
+
+                View Status
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

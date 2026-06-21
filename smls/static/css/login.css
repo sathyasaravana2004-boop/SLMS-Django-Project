@@ -1,0 +1,122 @@
+body.login-page{
+
+    background:
+    linear-gradient(rgba(8,28,65,.78),
+    rgba(16,90,180,.60)),
+    url("../images/login-bg.jpg");
+
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+}
+
+
+
+.overlay{
+
+    position:fixed;
+    inset:0;
+
+    background:
+    radial-gradient(circle at top left,
+    rgba(255,255,255,.08),
+    transparent 45%);
+
+    z-index:-1;
+}
+
+
+
+.login-card{
+
+    width:430px;
+    animation:fadeUp .8s ease;
+}
+
+
+
+.login-card label{
+
+    color:white;
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+
+
+.login-card input{
+
+    margin-top:6px;
+}
+
+
+
+.login-card .btn{
+
+    margin-top:10px;
+}
+
+
+
+.login-links{
+
+    margin-top:25px;
+    text-align:center;
+}
+
+.login-links p{
+
+    margin-bottom:15px;
+}
+
+.back-home{
+
+    display:inline-block;
+    margin-top:8px;
+}
+
+
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+        transform:translateY(50px);
+    }
+
+    to{
+
+        opacity:1;
+        transform:translateY(0);
+
+    }
+
+}
+/* Register Page Select */
+
+.login-card select{
+    width:100%;
+    padding:12px 15px;
+    margin-bottom:18px;
+    border:none;
+    border-radius:10px;
+    outline:none;
+    font-size:15px;
+    background:rgba(255,255,255,0.15);
+    color:#fff;
+    backdrop-filter:blur(10px);
+}
+
+.login-card select option{
+    color:#222;
+    background:#fff;
+}
+
+.login-card small{
+    display:block;
+    margin-bottom:18px;
+    color:#ddd;
+    font-size:13px;
+}

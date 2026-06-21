@@ -1,0 +1,267 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:url("../images/login-bg.jpg") center/cover no-repeat;
+
+    position:relative;
+
+}
+
+.overlay{
+
+    position:absolute;
+
+    inset:0;
+
+    background:rgba(0,0,0,.45);
+
+}
+
+.container{
+
+    position:relative;
+
+    z-index:10;
+
+    width:95%;
+
+    max-width:1200px;
+
+}
+
+.glass-card{
+
+    background:rgba(255,255,255,.12);
+
+    backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,.25);
+
+    border-radius:25px;
+
+    padding:35px;
+
+    box-shadow:0 20px 45px rgba(0,0,0,.35);
+
+}
+
+h1{
+
+    color:white;
+
+    text-align:center;
+
+    margin-bottom:30px;
+
+    font-size:34px;
+
+}
+
+table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    border-radius:15px;
+
+    overflow:hidden;
+
+}
+
+th{
+
+    background:rgba(255,255,255,.2);
+
+    color:white;
+
+    padding:15px;
+
+}
+
+td{
+
+    padding:15px;
+
+    text-align:center;
+
+    color:white;
+
+    border-top:1px solid rgba(255,255,255,.2);
+
+}
+
+.approved{
+
+    background:#00c853;
+
+    color:white;
+
+    padding:6px 14px;
+
+    border-radius:20px;
+
+    font-weight:600;
+
+}
+
+.rejected{
+
+    background:#f44336;
+
+    color:white;
+
+    padding:6px 14px;
+
+    border-radius:20px;
+
+    font-weight:600;
+
+}
+
+.pending{
+
+    background:#ff9800;
+
+    color:white;
+
+    padding:6px 14px;
+
+    border-radius:20px;
+
+    font-weight:600;
+
+}
+
+.approve-btn{
+
+    text-decoration:none;
+
+    background:#00c853;
+
+    color:white;
+
+    padding:8px 14px;
+
+    border-radius:8px;
+
+    margin-right:8px;
+
+    transition:.3s;
+
+}
+
+.approve-btn:hover{
+
+    background:#00a846;
+
+}
+
+.reject-btn{
+
+    text-decoration:none;
+
+    background:#f44336;
+
+    color:white;
+
+    padding:8px 14px;
+
+    border-radius:8px;
+
+    transition:.3s;
+
+}
+
+.reject-btn:hover{
+
+    background:#d32f2f;
+
+}
+
+.completed{
+
+    color:#ddd;
+
+    font-style:italic;
+
+    font-weight:500;
+
+}
+
+.empty{
+
+    padding:30px;
+
+    font-size:18px;
+
+}
+
+.back-btn{
+
+    display:inline-block;
+
+    margin-top:25px;
+
+    text-decoration:none;
+
+    color:white;
+
+    font-weight:600;
+
+}
+
+.back-btn:hover{
+
+    color:#00d4ff;
+
+}
+
+@media(max-width:900px){
+
+.glass-card{
+
+    padding:20px;
+
+}
+
+table{
+
+    display:block;
+
+    overflow-x:auto;
+
+    white-space:nowrap;
+
+}
+
+h1{
+
+    font-size:28px;
+
+}
+
+.approve-btn,
+.reject-btn{
+
+    display:block;
+
+    margin:5px auto;
+
+}
+
+}

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Staff | SLMS</title>
+
+    <link rel="stylesheet" href="{% static 'css/edit_staff.css' %}">
+</head>
+<body>
+
+<div class="overlay"></div>
+
+<div class="container">
+
+    <div class="glass-card">
+
+        <h1>Edit Staff</h1>
+
+        <p class="subtitle">
+            Update staff account details
+        </p>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <div class="input-group">
+
+                <label>Username</label>
+
+                <input
+                    type="text"
+                    name="username"
+                    value="{{staff.username}}"
+                    required>
+
+            </div>
+
+            <div class="input-group">
+
+                <label>New Password</label>
+
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Leave blank to keep current password">
+
+            </div>
+
+            <button class="update-btn" type="submit">
+                Update Staff
+            </button>
+
+            <a href="{% url 'manage_staff' %}" class="back-btn">
+                ← Back to Manage Staff
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>
