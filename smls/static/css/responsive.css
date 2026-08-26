@@ -1,53 +1,146 @@
-@media(max-width:768px){
+/* =========================================
+   RESPONSIVE DESIGN
+   ========================================= */
 
-.glass-card{
 
-    width:95%;
+/* =========================================
+   TABLET & MOBILE
+   ========================================= */
+
+@media (max-width: 768px) {
+
+    /* Glass Cards */
+
+    .glass-card {
+        width: 95%;
+        margin: 20px auto;
+    }
+
+
+    /* Page Titles */
+
+    .title {
+        font-size: 28px;
+    }
+
+
+    /* Home */
+
+    .home-card {
+        width: 95%;
+        padding: 35px 25px;
+    }
+
+
+    /* Buttons */
+
+    .buttons {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .buttons .btn {
+        width: 100%;
+    }
+
+
+    /* Footer */
+
+    .footer {
+        position: relative;
+        margin-top: 25px;
+    }
+
+
+    /* Forms */
+
+    .form-card {
+        width: 95%;
+        padding: 35px 25px;
+    }
+
 }
 
-.title{
 
-    font-size:28px;
-}
+/* =========================================
+   MOBILE
+   ========================================= */
 
-}
-/* Home */
+@media (max-width: 480px) {
 
-@media(max-width:768px){
+    /* Page Titles */
 
-.home-card{
+    .title {
+        font-size: 24px;
+    }
 
-    width:95%;
-    padding:35px 25px;
-}
 
-.buttons{
+    /* Cards */
 
-    flex-direction:column;
-}
+    .glass-card,
+    .home-card,
+    .form-card {
+        width: 92%;
+        padding: 25px 18px;
+    }
 
-.buttons .btn{
 
-    width:100%;
-}
+    /* Buttons */
 
-.footer{
+    .buttons {
+        width: 100%;
+    }
 
-    position:relative;
-    margin-top:25px;
-}
+    .buttons .btn {
+        width: 100%;
+    }
 
-}
-/* Add Staff */
 
-@media(max-width:768px){
+    /* General Text */
 
-.form-card{
-
-    width:95%;
-
-    padding:35px 25px;
+    body {
+        font-size: 14px;
+    }
 
 }
+/* =========================
+   TABLE RESPONSIVE DESIGN
+   ========================= */
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Prevent table from breaking the page */
+.table-responsive table {
+    width: 100%;
+    min-width: 700px;
+    border-collapse: collapse;
+}
+
+
+/* =========================
+   MOBILE
+   ========================= */
+
+@media (max-width: 768px) {
+
+    .table-responsive {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        margin: 0 auto;
+    }
+
+    .table-responsive table {
+        min-width: 700px;
+    }
+
+    /* Keep page inside mobile screen */
+    body {
+        overflow-x: hidden;
+    }
 
 }

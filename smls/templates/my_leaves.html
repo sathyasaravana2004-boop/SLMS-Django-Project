@@ -17,71 +17,56 @@
     <div class="glass-card">
 
         <h1>My Leave Applications</h1>
+<div class="table-responsive">
+    <table>
 
-        <table>
+        <thead>
+            <tr>
+                <th>Leave Type</th>
+                <th>Start Date</th>
+                <th>End Date</th>
+                <th>Reason</th>
+                <th>Status</th>
+            </tr>
+        </thead>
 
-            <thead>
+        <tbody>
 
-                <tr>
+            {% for i in leaves %}
 
-                    <th>Leave Type</th>
-                    <th>Start Date</th>
-                    <th>End Date</th>
-                    <th>Reason</th>
-                    <th>Status</th>
+            <tr>
+                <td>{{i.leave_type}}</td>
+                <td>{{i.start_date}}</td>
+                <td>{{i.end_date}}</td>
+                <td>{{i.reason}}</td>
 
-                </tr>
+                <td>
+                    {% if i.status == "Approved" %}
+                        <span class="approved">{{i.status}}</span>
 
-            </thead>
+                    {% elif i.status == "Rejected" %}
+                        <span class="rejected">{{i.status}}</span>
 
-            <tbody>
+                    {% else %}
+                        <span class="pending">{{i.status}}</span>
+                    {% endif %}
+                </td>
+            </tr>
 
-                {% for i in leaves %}
+            {% empty %}
 
-                <tr>
+            <tr>
+                <td colspan="5" class="empty">
+                    No leave applications found.
+                </td>
+            </tr>
 
-                    <td>{{i.leave_type}}</td>
-                    <td>{{i.start_date}}</td>
-                    <td>{{i.end_date}}</td>
-                    <td>{{i.reason}}</td>
+            {% endfor %}
 
-                    <td>
+        </tbody>
 
-                        {% if i.status == "Approved" %}
-
-                            <span class="approved">{{i.status}}</span>
-
-                        {% elif i.status == "Rejected" %}
-
-                            <span class="rejected">{{i.status}}</span>
-
-                        {% else %}
-
-                            <span class="pending">{{i.status}}</span>
-
-                        {% endif %}
-
-                    </td>
-
-                </tr>
-
-                {% empty %}
-
-                <tr>
-
-                    <td colspan="5" class="empty">
-
-                        No leave applications found.
-
-                    </td>
-
-                </tr>
-
-                {% endfor %}
-
-            </tbody>
-
-        </table>
+    </table>
+</div>
 
         <a href="{% url 'staff_dashboard' %}" class="back-btn">
 

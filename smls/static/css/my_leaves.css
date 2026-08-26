@@ -74,6 +74,7 @@ h1{
 table{
 
     width:100%;
+    min-width:650px;
 
     border-collapse:collapse;
 
@@ -175,28 +176,80 @@ td{
 
 }
 
-@media(max-width:768px){
+/* =========================
+   RESPONSIVE TABLE
+   ========================= */
 
-.glass-card{
-
-    padding:20px;
-
+.table-responsive {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    display: block;
 }
 
-table{
-
-    display:block;
-
-    overflow-x:auto;
-
-    white-space:nowrap;
-
+.table-responsive table {
+    width: 100%;
+    min-width: 700px;
+    border-collapse: collapse;
 }
 
-h1{
+/* =========================
+   MOBILE
+   ========================= */
 
-    font-size:28px;
+@media (max-width: 768px) {
 
+    body {
+        overflow-x: hidden;
+    }
+
+    .container {
+        width: 94%;
+        max-width: 100%;
+    }
+
+    .glass-card {
+        width: 100%;
+        padding: 20px 15px;
+        overflow: hidden;
+    }
+
+    .table-responsive {
+        width: 100%;
+        max-width: 100%;
+        display: block;
+        overflow-x: scroll;
+        overflow-y: hidden;
+    }
+
+    .table-responsive table {
+        width: 700px;
+        min-width: 700px;
+    }
+
+    th,
+    td {
+        padding: 12px 10px;
+        font-size: 14px;
+        white-space: nowrap;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
 }
+
+/* =========================
+   SMALL MOBILE
+   ========================= */
+
+@media (max-width: 480px) {
+
+    .table-responsive table {
+        width: 700px;
+        min-width: 700px;
+    }
 
 }
