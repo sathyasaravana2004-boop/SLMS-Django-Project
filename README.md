@@ -31,10 +31,4 @@ The **Student Leave Management System (SLMS)** is a web-based application develo
 
 **Python | Django | HTML | CSS | SQLite**
 
-## 🚀 Live Demo
 
-[View Live Demo](https://slms-django-project.onrender.com)
-
-## 💻 GitHub Repository
-
-[View Source Code](https://github.com/sathyasaravana2004-boop/SLMS-Django-Project)
